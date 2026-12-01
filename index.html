@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mood Garden — Сад настроения</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">mood.garden</a>
+
+        <span id="current-date"></span>
+
+        <button id="profile-button" class="secondary-button" hidden>
+            Мой профиль
+        </button>
+    </header>
+
+    <!-- Регистрация и вход -->
+
+    <section id="auth-screen" class="auth-screen">
+
+        <div class="auth-card">
+
+            <div class="orb auth-orb"></div>
+
+            <p class="subtitle">ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО</p>
+
+            <h1>Твой сад эмоций.</h1>
+
+            <p class="description">
+                Замечай чувства. Сохраняй моменты.
+                Узнавай себя лучше.
+            </p>
+
+            <div class="auth-tabs">
+                <button id="login-tab" class="active">
+                    Войти
+                </button>
+
+                <button id="register-tab">
+                    Регистрация
+                </button>
+            </div>
+
+            <form id="auth-form">
+
+                <div id="name-field" hidden>
+                    <label for="auth-name">Твоё имя</label>
+                    <input
+                        id="auth-name"
+                        type="text"
+                        placeholder="Как тебя зовут?"
+                        autocomplete="name"
+                        maxlength="50"
+                    >
+                </div>
+
+                <label for="auth-email">
+                    Электронная почта
+                </label>
+
+                <input
+                    id="auth-email"
+                    type="email"
+                    placeholder="example@mail.com"
+                    autocomplete="email"
+                    required
+                >
+
+                <label for="auth-password">Пароль</label>
+
+                <input
+                    id="auth-password"
+                    type="password"
+                    placeholder="Не менее 8 символов"
+                    minlength="8"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="auth-submit"
+                    class="save-button"
+                >
+                    Войти в аккаунт
+                </button>
+
+            </form>
+
+            <button id="forgot-password" class="text-button">
+                Забыли пароль?
+            </button>
+
+            <p id="auth-status" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Восстановление пароля -->
+
+    <section id="recovery-screen" class="auth-screen" hidden>
+
+        <div class="auth-card">
+
+            <h2>Новый пароль</h2>
+
+            <form id="recovery-form">
+
+                <label for="new-password">
+                    Придумай новый пароль
+                </label>
+
+                <input
+                    id="new-password"
+                    type="password"
+                    minlength="8"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <button type="submit" class="save-button">
+                    Сохранить пароль
+                </button>
+
+            </form>
+
+            <p id="recovery-status" role="status"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Основное приложение -->
+
+    <main id="app-screen" class="container" hidden>
+
+        <section class="hero">
+
+            <p class="subtitle" id="greeting">
+                ТВОЁ ЛИЧНОЕ ПРОСТРАНСТВО
+            </p>
+
+            <h1 id="entry-title">Как ты сегодня?</h1>
+
+            <p class="description">
+                Каждая эмоция — часть твоего сада.
+            </p>
+
+            <div class="orb" id="mood-orb"></div>
+
+            <h2 id="mood-name">Спокойствие</h2>
+
+            <div class="mood-selector">
+
+                <button class="mood" data-mood="joy">
+                    ☀️ Радость
+                </button>
+
+                <button class="mood active" data-mood="calm">
+                    🌿 Спокойствие
+                </button>
+
+                <button class="mood" data-mood="inspiration">
+                    ✨ Вдохновение
+                </button>
+
+                <button class="mood" data-mood="sadness">
+                    🌧️ Грусть
+                </button>
+
+                <button class="mood" data-mood="anxiety">
+                    🌊 Тревога
+                </button>
+
+            </div>
+
+            <div class="entry-date">
+                <label for="selected-date">Дата записи</label>
+                <input type="date" id="selected-date">
+            </div>
+
+            <textarea
+                id="mood-note"
+                placeholder="Что ты чувствуешь?"
+                maxlength="500"
+            ></textarea>
+
+            <p id="character-count">0 / 500</p>
+
+            <button class="save-button" id="save-mood">
+                Сохранить настроение
+            </button>
+
+            <button
+                class="text-button"
+                id="delete-mood"
+                hidden
+            >
+                Удалить запись
+            </button>
+
+            <p id="save-status" role="status"></p>
+
+        </section>
+
+
+        <!-- Календарь -->
+
+        <section class="garden">
+
+            <h2>Твой сад</h2>
+
+            <p>Маленькая история больших чувств.</p>
+
+            <div class="calendar-navigation">
+
+                <button id="prev-month" aria-label="Предыдущий месяц">
+                    ←
+                </button>
+
+                <h3 id="calendar-month"></h3>
+
+                <button id="next-month" aria-label="Следующий месяц">
+                    →
+                </button>
+
+            </div>
+
+            <div class="calendar" id="calendar"></div>
+
+            <p class="calendar-hint">
+                Нажми на дату, чтобы открыть или изменить запись.
+            </p>
+
+        </section>
+
+
+        <!-- Статистика -->
+
+        <section class="garden">
+
+            <h2>Твои эмоции</h2>
+
+            <p>Настроения за выбранный месяц.</p>
+
+            <div id="mood-statistics"></div>
+
+        </section>
+
+
+        <!-- История записей -->
+
+        <section class="garden">
+
+            <h2>Личный дневник</h2>
+
+            <p>Твои чувства, мысли и маленькие моменты.</p>
+
+            <div id="diary-list"></div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Личный кабинет -->
+
+    <dialog id="profile-dialog" class="profile-dialog">
+
+        <div class="profile-header">
+
+            <h2>Мой профиль</h2>
+
+            <button id="close-profile" aria-label="Закрыть">
+                ✕
+            </button>
+
+        </div>
+
+        <div class="profile-avatar" id="profile-avatar">
+            M
+        </div>
+
+        <h2 id="profile-name"></h2>
+
+        <p id="profile-email"></p>
+
+        <p id="profile-created"></p>
+
+        <form id="profile-form">
+
+            <label for="profile-name-input">Твоё имя</label>
+
+            <input
+                type="text"
+                id="profile-name-input"
+                maxlength="50"
+                required
+            >
+
+            <button type="submit" class="save-button">
+                Сохранить изменения
+            </button>
+
+        </form>
+
+        <p id="profile-status" role="status"></p>
+
+        <button id="logout-button" class="secondary-button">
+            Выйти из аккаунта
+        </button>
+
+    </dialog>
+
+    <footer>
+        Mood Garden © 2026
+    </footer>
+
+</body>
+</html>
